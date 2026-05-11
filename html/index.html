@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía EAS Paraguay — Abrí tu Empresa por Acciones Simplificadas</title>
+    <style>
+        /* ====== CSS Reset & Base ====== */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; font-size: 16px; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            color: #1a1a2e;
+            background: #f8f9fc;
+            line-height: 1.7;
+        }
+
+        /* ====== Colors ====== */
+        :root {
+            --primary: #1a56db;
+            --primary-dark: #1243af;
+            --accent: #059669;
+            --accent-light: #d1fae5;
+            --gold: #d97706;
+            --bg-soft: #f0f4ff;
+            --bg-card: #ffffff;
+            --text: #1a1a2e;
+            --text-muted: #6b7280;
+            --border: #e5e7eb;
+            --shadow: 0 4px 24px rgba(0,0,0,0.06);
+            --radius: 12px;
+        }
+
+        /* ====== Typography ====== */
+        h1 { font-size: 2.8rem; font-weight: 800; line-height: 1.2; }
+        h2 { font-size: 2rem; font-weight: 700; margin-top: 3rem; margin-bottom: 1rem; }
+        h3 { font-size: 1.35rem; font-weight: 600; margin-top: 2rem; margin-bottom: 0.6rem; }
+        h4 { font-size: 1.1rem; font-weight: 600; margin-top: 1.5rem; margin-bottom: 0.5rem; }
+        p { margin-bottom: 1rem; }
+        ul, ol { margin-bottom: 1rem; padding-left: 1.5rem; }
+        li { margin-bottom: 0.35rem; }
+        a { color: var(--primary); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+
+        /* ====== Layout ====== */
+        .container { max-width: 900px; margin: 0 auto; padding: 0 1.5rem; }
+        .container-wide { max-width: 1100px; }
+
+        /* ====== Hero ====== */
+        .hero {
+            background: linear-gradient(135deg, #1a56db 0%, #0d3a8a 100%);
+            color: #fff;
+            padding: 5rem 0 4rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.5;
+            pointer-events: none;
+        }
+        .hero-content { position: relative; z-index: 1; }
+        .hero h1 { margin-bottom: 0.75rem; }
+        .hero p { font-size: 1.2rem; opacity: 0.9; max-width: 650px; margin: 0 auto 1.5rem; }
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255,255,255,0.25);
+            padding: 0.35rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: #fff;
+            margin-bottom: 1.5rem;
+        }
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 2.5rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+        .hero-stat { text-align: center; }
+        .hero-stat-number {
+            display: block;
+            font-size: 2rem;
+            font-weight: 800;
+            color: #fcd34d;
+        }
+        .hero-stat-label { font-size: 0.85rem; opacity: 0.8; }
+
+        /* ====== Navigation ====== */
+        .nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            padding: 0.75rem 0;
+            transition: box-shadow 0.2s;
+        }
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        .nav-logo { font-weight: 700; color: var(--primary); font-size: 1.1rem; }
+        .nav-links { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+        .nav-links a {
+            padding: 0.4rem 0.8rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            transition: all 0.15s;
+        }
+        .nav-links a:hover {
+            background: var(--bg-soft);
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        /* ====== Sections ====== */
+        section { padding: 3rem 0; }
+        .section-intro { font-size: 1.1rem; color: var(--text-muted); margin-bottom: 2rem; }
+
+        /* ====== Cards ====== */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+        .card-bordered { border-left: 4px solid var(--primary); }
+
+        /* ====== Comparison Table ====== */
+        .table-wrap {
+            overflow-x: auto;
+            margin: 1.5rem 0;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+        th, td {
+            padding: 0.75rem 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+        th {
+            background: var(--bg-soft);
+            font-weight: 600;
+            color: var(--primary-dark);
+        }
+        tr:last-child td { border-bottom: none; }
+        td:first-child { font-weight: 600; }
+        .table-highlight td { background: var(--accent-light); font-weight: 500; }
+
+        /* ====== Steps ====== */
+        .steps { counter-reset: step; }
+        .step {
+            counter-increment: step;
+            position: relative;
+            padding-left: 4rem;
+            padding-bottom: 2rem;
+            border-left: 3px solid var(--border);
+            margin-left: 1.2rem;
+        }
+        .step:last-child { border-left-color: transparent; padding-bottom: 0; }
+        .step::before {
+            content: counter(step);
+            position: absolute;
+            left: -1.4rem;
+            top: 0;
+            width: 2.6rem;
+            height: 2.6rem;
+            background: var(--primary);
+            color: #fff;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .step-title { font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; color: var(--primary); }
+        .step-body { color: var(--text); }
+        .step-body ul { margin-top: 0.5rem; }
+
+        /* Phases */
+        .phase { margin-bottom: 2.5rem; }
+        .phase-header {
+            background: var(--bg-soft);
+            border-radius: var(--radius);
+            padding: 1rem 1.5rem;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--primary);
+        }
+        .phase-header h3 { margin: 0; color: var(--primary-dark); }
+        .phase-header p { margin: 0.3rem 0 0; font-size: 0.9rem; color: var(--text-muted); }
+
+        /* ====== Tags / Badges ====== */
+        .tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.2rem 0.6rem;
+            border-radius: 6px;
+            margin-right: 0.3rem;
+        }
+        .tag-online { background: var(--accent-light); color: #065f46; }
+        .tag-presencial { background: #fef3c7; color: #92400e; }
+        .tag-costo { background: #ede9fe; color: #5b21b6; }
+        .tag-tiempo { background: #fce7f3; color: #9d174d; }
+
+        /* ====== Cost Table ====== */
+        .cost-table td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+        .cost-table tr:last-child td { font-weight: 700; background: #f0fff4; border-top: 2px solid var(--accent); }
+
+        /* ====== FAQ Accordion ====== */
+        .faq-item { border-bottom: 1px solid var(--border); }
+        .faq-question {
+            width: 100%;
+            padding: 1.1rem 0;
+            background: none;
+            border: none;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text);
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            transition: color 0.15s;
+        }
+        .faq-question:hover { color: var(--primary); }
+        .faq-question .icon {
+            font-size: 1.4rem;
+            transition: transform 0.25s ease;
+            flex-shrink: 0;
+            color: var(--primary);
+        }
+        .faq-item.open .faq-question .icon { transform: rotate(45deg); }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease, padding 0.35s ease;
+            padding: 0;
+            color: var(--text-muted);
+        }
+        .faq-item.open .faq-answer {
+            max-height: 500px;
+            padding-bottom: 1.2rem;
+        }
+
+        /* ====== Checklist ====== */
+        .checklist { list-style: none; padding: 0; }
+        .checklist li {
+            padding: 0.7rem 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            border-bottom: 1px solid var(--border);
+        }
+        .checklist li:last-child { border-bottom: none; }
+        .checklist .box {
+            width: 22px;
+            height: 22px;
+            border: 2px solid var(--primary);
+            border-radius: 6px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        /* ====== Alert Boxes ====== */
+        .alert {
+            padding: 1rem 1.25rem;
+            border-radius: var(--radius);
+            margin: 1.5rem 0;
+            font-size: 0.95rem;
+        }
+        .alert-info { background: var(--bg-soft); border-left: 4px solid var(--primary); }
+        .alert-success { background: var(--accent-light); border-left: 4px solid var(--accent); }
+        .alert-warning { background: #fef3c7; border-left: 4px solid var(--gold); }
+        .alert-danger { background: #fee2e2; border-left: 4px solid #dc2626; }
+
+        /* ====== Errors ====== */
+        .errors { list-style: none; padding: 0; }
+        .errors li {
+            padding: 0.8rem 1rem;
+            background: #fee2e2;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        /* ====== Footer ====== */
+        footer {
+            background: var(--text);
+            color: rgba(255,255,255,0.7);
+            text-align: center;
+            padding: 2.5rem 0;
+            font-size: 0.9rem;
+        }
+        footer a { color: #93c5fd; }
+        footer strong { color: #fff; }
+
+        /* ====== Scroll Animations ====== */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        /* ====== Responsive ====== */
+        @media (max-width: 768px) {
+            html { font-size: 15px; }
+            h1 { font-size: 2rem; }
+            h2 { font-size: 1.6rem; }
+            .hero { padding: 3rem 0 2.5rem; }
+            .hero-stats { gap: 1.5rem; }
+            .hero-stat-number { font-size: 1.5rem; }
+            .nav-links { display: none; }
+            .step { padding-left: 3.2rem; margin-left: 0.8rem; }
+            .step::before { width: 2.2rem; height: 2.2rem; font-size: 0.95rem; left: -1.15rem; }
+            .card { padding: 1.25rem; }
+            .nav-inner { justify-content: center; }
+        }
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 1.6rem; }
+            .hero p { font-size: 1rem; }
+            .hero-stat-number { font-size: 1.2rem; }
+            th, td { padding: 0.5rem 0.6rem; font-size: 0.8rem; }
+        }
+
+        /* Print */
+        @media print {
+            .nav { display: none; }
+            .hero { background: #1a56db !important; padding: 1.5rem 0; }
+            .faq-answer { max-height: none !important; }
+            .step { break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ====== HERO ====== -->
+<header class="hero">
+    <div class="hero-content">
+        <div class="hero-badge">🇵🇾 Paraguay — Actualizado mayo 2026</div>
+        <h1>Guía Completa para Abrir una EAS en Paraguay</h1>
+        <p>Todo lo que necesitás saber para constituir tu <strong>Empresa por Acciones Simplificadas</strong>: paso a paso, costos, tiempos, documentos y obligaciones.</p>
+        <div class="hero-stats">
+            <div class="hero-stat">
+                <span class="hero-stat-number">~7–12</span>
+                <span class="hero-stat-label">Días hábiles online</span>
+            </div>
+            <div class="hero-stat">
+                <span class="hero-stat-number">~Gs. 1,5 MM</span>
+                <span class="hero-stat-label">Costo total estimado</span>
+            </div>
+            <div class="hero-stat">
+                <span class="hero-stat-number">1</span>
+                <span class="hero-stat-label">Accionista mínimo</span>
+            </div>
+            <div class="hero-stat">
+                <span class="hero-stat-number">0</span>
+                <span class="hero-stat-label">Capital mínimo legal</span>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- ====== NAV ====== -->
+<nav class="nav" id="nav">
+    <div class="container nav-inner">
+        <span class="nav-logo">📋 Guía EAS</span>
+        <div class="nav-links">
+            <a href="#que-es">¿Qué es?</a>
+            <a href="#requisitos">Requisitos</a>
+            <a href="#paso-a-paso">Paso a Paso</a>
+            <a href="#costos">Costos</a>
+            <a href="#obligaciones">Obligaciones</a>
+            <a href="#faq">FAQ</a>
+            <a href="#checklist">Checklist</a>
+        </div>
+    </div>
+</nav>
+
+<!-- ====== CONTENT ====== -->
+<main>
+
+    <!-- ¿Qué es una EAS? -->
+    <section id="que-es">
+        <div class="container">
+            <h2>¿Qué es una EAS?</h2>
+            <p class="section-intro">La forma más ágil, moderna y flexible de constituir una sociedad en Paraguay.</p>
+
+            <div class="card card-bordered fade-in">
+                <p>La <strong>Empresa por Acciones Simplificadas (EAS)</strong> es una sociedad de responsabilidad limitada creada bajo la <strong>Ley N° 6480/2020 de Fomento al Emprendedurismo</strong>. Es el vehículo societario más rápido y simple para emprender legalmente en Paraguay.</p>
+            </div>
+
+            <div class="alert alert-success fade-in">
+                <strong>🟢 Ventaja clave:</strong> Podés constituirla 100% online, con un solo accionista, sin capital mínimo, en cuestión de días y a un costo muy bajo comparado con otros tipos societarios.
+            </div>
+
+            <h3>Comparación con otros tipos societarios</h3>
+            <div class="table-wrap fade-in">
+                <table>
+                    <thead>
+                        <tr><th>Característica</th><th>EAS</th><th>SRL</th><th>SA</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr class="table-highlight"><td>Socios mínimos</td><td><strong>1</strong></td><td>2</td><td>2</td></tr>
+                        <tr class="table-highlight"><td>Capital mínimo</td><td><strong>Sin mínimo</strong></td><td>Mínimo legal</td><td>Alto capital</td></tr>
+                        <tr class="table-highlight"><td>Constitución online</td><td><strong>Sí (MARANGATU)</strong></td><td>No</td><td>No</td></tr>
+                        <tr><td>Síndico obligatorio</td><td><strong>No</strong></td><td>No</td><td>Sí</td></tr>
+                        <tr><td>Órganos societarios</td><td>Simplificados</td><td>Intermedio</td><td>Complejos</td></tr>
+                        <tr><td>Plazo constitución</td><td><strong>3–7 días</strong></td><td>2–4 semanas</td><td>4–8 semanas</td></tr>
+                        <tr><td>Costo aprox.</td><td><strong>~Gs. 1.500.000</strong></td><td>Más alto</td><td>Más alto</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Requisitos -->
+    <section id="requisitos" style="background: var(--bg-soft);">
+        <div class="container">
+            <h2>Requisitos Básicos</h2>
+            <p class="section-intro">Esto es lo que necesitás tener listo antes de empezar.</p>
+            <div class="card fade-in">
+                <ul style="font-size: 1.05rem;">
+                    <li><strong>Nombre de la empresa</strong> — 1ª y 2ª opción para reservar en DGRP</li>
+                    <li><strong>Cédula de identidad</strong> del/los accionistas (original y copia)</li>
+                    <li><strong>Actividades económicas</strong> a desarrollar (definirlas bien)</li>
+                    <li><strong>Domicilio fiscal</strong> en Paraguay</li>
+                    <li><strong>Correo electrónico</strong> y número de contacto</li>
+                    <li><strong>Firma digital</strong> (certificado digital emitido por autoridad certificadora habilitada)</li>
+                </ul>
+            </div>
+            <div class="alert alert-warning">
+                <strong>⚠️ Importante:</strong> Si sos extranjero, no hay problema — podés ser accionista sin restricciones. Solo necesitás tu cédula paraguaya o pasaporte.
+            </div>
+        </div>
+    </section>
+
+    <!-- Paso a Paso -->
+    <section id="paso-a-paso">
+        <div class="container">
+            <h2>Paso a Paso Detallado</h2>
+            <p class="section-intro">Seguí este orden y no te vas a perder ningún detalle del proceso.</p>
+
+            <div class="steps">
+
+                <!-- Fase 1 -->
+                <div class="phase fade-in">
+                    <div class="phase-header">
+                        <h3>🔖 Fase 1 — Reserva del Nombre</h3>
+                        <p>Dirección General de los Registros Públicos (DGRP)</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-title">Ingresá al sistema DGRP Online</div>
+                        <div class="step-body">
+                            <p>Accedé a <a href="https://www.dgrp.gov.py" target="_blank">dgrp.gov.py</a> y solicitá la reserva del nombre comercial. Tené <strong>2 opciones</strong> por si la primera ya está registrada.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-title">Pagá la tasa</div>
+                        <div class="step-body">
+                            <p>Costo: <strong>Gs. 50.000 – 80.000</strong>. La reserva tiene vigencia de <strong>90 días</strong>.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-title">Descargá el certificado de reserva</div>
+                        <div class="step-body">
+                            <p>Este documento lo vas a necesitar para la constitución.</p>
+                            <p><span class="tag tag-tiempo">⏱ Tiempo: 1 día hábil</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fase 2 -->
+                <div class="phase fade-in">
+                    <div class="phase-header">
+                        <h3>🪪 Fase 2 — Firma Digital</h3>
+                        <p>Necesaria para firmar electrónicamente los documentos</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-title">Adquirí tu certificado digital</div>
+                        <div class="step-body">
+                            <p>Acercate a una <strong>Autoridad Certificadora habilitada</strong> (SOLAE, ADN Digital, etc.) con tu cédula de identidad original.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-title">Pagá el arancel</div>
+                        <div class="step-body">
+                            <p>Costo: <strong>Gs. 150.000 – 300.000</strong>. Válido por 1 a 3 años según el tipo de certificado.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-title">Recibí tu certificado</div>
+                        <div class="step-body">
+                            <p>Te lo entregan en un token USB o como archivo descargable. Guardalo en un lugar seguro.</p>
+                            <p><span class="tag tag-tiempo">⏱ Tiempo: 1–3 días hábiles</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fase 3 -->
+                <div class="phase fade-in">
+                    <div class="phase-header">
+                        <h3>📝 Fase 3 — Elaboración del Estatuto Social</h3>
+                        <p>El contrato de constitución de tu empresa</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-title">Redactá el estatuto social</div>
+                        <div class="step-body">
+                            <p>Debe contener:</p>
+                            <ul>
+                                <li>Datos de los accionistas (nombre, CI, nacionalidad, estado civil, domicilio)</li>
+                                <li>Denominación o razón social</li>
+                                <li>Domicilio de la sociedad</li>
+                                <li>Objeto social (actividades que desarrollará)</li>
+                                <li>Capital social (monto, cantidad de acciones, valor nominal)</li>
+                                <li>Administración (quiénes y con qué facultades)</li>
+                                <li>Fecha de cierre del ejercicio económico</li>
+                            </ul>
+                            <div class="alert alert-info">
+                                <strong>💡 Recomendación:</strong> Contratá un escribano o abogado para esto. Honorarios típicos: <strong>Gs. 400.000 – 800.000</strong>.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fase 4 -->
+                <div class="phase fade-in">
+                    <div class="phase-header">
+                        <h3>🚀 Fase 4 — Constitución Electrónica (MARANGATU)</h3>
+                        <p>La plataforma online del Ministerio de Industria y Comercio</p>
+                    </div>
+                    <div class="alert alert-success">
+                        <strong>✅ Opción recomendada:</strong> Hacelo 100% online. Si preferís presencial, los pasos son similares pero más lentos (añadí 5–10 días hábiles).
+                    </div>
+                    <div class="step">
+                        <div class="step-title">Ingresá a MARANGATU</div>
+                        <div class="step-body">
+                            <p>Entrá a <a href="https://marangatu.mic.gov.py" target="_blank">marangatu.mic.gov.py</a> y registrate como usuario persona física.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-title">Seleccioná "Constitución de EAS"</div>
+                        <div class="step-body">
+                            <p>Cargá los datos del estatuto social, adjuntá los documentos (CI escaneada, reserva de nombre, firma digital) y firmá electrónicamente.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-title">Pagá la tasa de constitución</div>
+                        <div class="step-body">
+                            <p>Costo: <strong>Gs. 150.000 – 250.000</strong>.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-title">Descargá el Certificado de Constitución Digital</div>
+                        <div class="step-body">
+                            <p>Aprobación en <strong>3–5 días hábiles</strong>. Descargá el certificado digital.</p>
+                            <p><span class="tag tag-tiempo">⏱ Tiempo: 3–7 días hábiles</span> <span class="tag tag-costo">💰 Gs. 150.000 – 250.000</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fase 5 -->
+                <div class="phase fade-in">
+                    <div class="phase-header">
+                        <h3>📰 Fase 5 — Publicación en Diario o Gaceta</h3>
+                        <p>Requisito legal obligatorio</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-title">Redactá un aviso resumido</div>
+                        <div class="step-body">
+                            <p>Incluí los datos esenciales: denominación, tipo societario, capital y administración.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-title">Publicá</div>
+                        <div class="step-body">
+                            <p>En la <strong>Gaceta Oficial</strong> (más económica) o en un diario de amplia circulación. Costo: <strong>Gs. 100.000 – 250.000</strong>.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-title">Guardá la constancia</div>
+                        <div class="step-body">
+                            <p>El ejemplar del diario o la constancia de publicación te van a servir para trámites posteriores.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fase 6 -->
+                <div class="phase fade-in">
+                    <div class="phase-header">
+                        <h3>🧾 Fase 6 — Obtención del RUC (SET)</h3>
+                        <p>Subsecretaría de Estado de Tributación</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-title">Ingresá al portal MARANGATU SET</div>
+                        <div class="step-body">
+                            <p>Entrá a <a href="https://marangatu.set.gov.py" target="_blank">marangatu.set.gov.py</a> con tu firma digital.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-title">Completá la inscripción en el RUC</div>
+                        <div class="step-body">
+                            <p>Datos de la empresa, actividades económicas (códigos NAC), domicilio fiscal y datos del representante legal.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-title">Definí tus obligaciones tributarias</div>
+                        <div class="step-body">
+                            <p>Elegí el régimen:</p>
+                            <ul>
+                                <li><strong>RESIMPLE</strong> — simplificado, ideal si facturás menos de ~Gs. 500 millones/año</li>
+                                <li><strong>General (IRACIS + IVA)</strong> — si facturás más o necesitás crédito fiscal</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-title">Recibí tu RUC y talonario de facturas</div>
+                        <div class="step-body">
+                            <p><span class="tag tag-tiempo">⏱ Tiempo: 1–3 días hábiles</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fase 7 -->
+                <div class="phase fade-in">
+                    <div class="phase-header">
+                        <h3>🏛️ Fase 7 — Patente Municipal</h3>
+                        <p>Habilitación comercial en tu municipio</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-title">Acudí a la Municipalidad correspondiente</div>
+                        <div class="step-body">
+                            <p>Presentá: RUC, certificado de constitución, contrato de alquiler o título de propiedad, CI del representante y constancia de publicación.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-title">Pagá la tasa de habilitación</div>
+                        <div class="step-body">
+                            <p>Costo: <strong>Gs. 100.000 – 500.000</strong> (varía según municipio).</p>
+                            <p><span class="tag tag-tiempo">⏱ Tiempo: 3–7 días hábiles</span> <span class="tag tag-costo">💰 Gs. 100.000 – 500.000</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fase 8 -->
+                <div class="phase fade-in">
+                    <div class="phase-header">
+                        <h3>👥 Fase 8 — IPS (Seguridad Social)</h3>
+                        <p>Aplicá solo si vas a tener empleados</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-title">Registrá la empresa como empleadora</div>
+                        <div class="step-body">
+                            <p>Ingresá al portal del <strong>IPS</strong> y solicitá el número patronal. Registrá a cada empleado dentro de los 3 días de su ingreso.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-title">Conocé los aportes</div>
+                        <div class="step-body">
+                            <ul>
+                                <li><strong>Empleador:</strong> 16.5% del salario</li>
+                                <li><strong>Trabajador:</strong> 9% del salario</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fase 9 -->
+                <div class="phase fade-in">
+                    <div class="phase-header">
+                        <h3>🏦 Fase 9 — Cuenta Bancaria Empresarial</h3>
+                        <p>Para operar financieramente</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-title">Acudí al banco con los documentos</div>
+                        <div class="step-body">
+                            <p>Certificado de constitución, RUC, patente municipal, CI del representante y comprobante de domicilio.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-title">Abrí la cuenta</div>
+                        <div class="step-body">
+                            <p>Depósito mínimo inicial: <strong>Gs. 500.000 – 5.000.000</strong> según el banco. Recibí chequera y acceso a banca empresarial.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div><!-- /.steps -->
+
+            <!-- Timeline -->
+            <div class="card fade-in" style="margin-top: 1rem;">
+                <h3>📊 Timeline completo (online)</h3>
+                <table>
+                    <thead><tr><th>Fase</th><th>Días hábiles</th><th>¿Depende de?</th></tr></thead>
+                    <tbody>
+                        <tr><td>Reserva de nombre</td><td>1</td><td>—</td></tr>
+                        <tr><td>Firma digital</td><td>1–3</td><td>—</td></tr>
+                        <tr><td>Estatuto social</td><td>1–2</td><td>Reserva de nombre</td></tr>
+                        <tr><td>Constitución (MARANGATU)</td><td>3–5</td><td>Estatuto + Firma digital</td></tr>
+                        <tr><td>Publicación</td><td>1–2</td><td>Constitución</td></tr>
+                        <tr><td>RUC (SET)</td><td>1–3</td><td>Constitución</td></tr>
+                        <tr><td>Patente municipal</td><td>3–7</td><td>RUC</td></tr>
+                        <tr style="font-weight:700;background:var(--accent-light);"><td><strong>Total</strong></td><td><strong>7–12 días</strong></td><td>—</td></tr>
+                    </tbody>
+                </table>
+                <p style="margin-top: 0.5rem; color: var(--text-muted); font-size: 0.9rem;">Si hacés todo presencial, sumá entre 5 y 10 días hábiles adicionales.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Costos -->
+    <section id="costos" style="background: var(--bg-soft);">
+        <div class="container">
+            <h2>💰 Resumen de Costos Estimados</h2>
+            <p class="section-intro">Todos los costos en guaraníes paraguayos (Gs.)</p>
+
+            <div class="table-wrap fade-in">
+                <table class="cost-table">
+                    <thead><tr><th>Concepto</th><th>Monto (Gs.)</th></tr></thead>
+                    <tbody>
+                        <tr><td>Reserva de nombre (DGRP)</td><td>50.000 – 80.000</td></tr>
+                        <tr><td>Firma digital</td><td>150.000 – 300.000</td></tr>
+                        <tr><td>Honorarios de escribano/abogado</td><td>400.000 – 800.000</td></tr>
+                        <tr><td>Tasa de constitución (DGRP)</td><td>150.000 – 250.000</td></tr>
+                        <tr><td>Publicación en Gaceta/Diario</td><td>100.000 – 250.000</td></tr>
+                        <tr><td>Patente municipal</td><td>100.000 – 500.000</td></tr>
+                        <tr><td><strong>Total estimado</strong></td><td><strong>~950.000 – 2.180.000</strong></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="alert alert-info fade-in">
+                <strong>💵 Equivalente en USD:</strong> ~USD 130 – 300 (TC ~7.200 Gs./USD). <strong>Paraguay es uno de los países más económicos de la región para constituir una empresa.</strong>
+            </div>
+        </div>
+    </section>
+
+    <!-- Obligaciones -->
+    <section id="obligaciones">
+        <div class="container">
+            <h2>📋 Obligaciones Fiscales y Contables</h2>
+            <p class="section-intro">Lo que tenés que cumplir una vez que la empresa está en marcha.</p>
+
+            <h3>Impuestos principales</h3>
+            <div class="table-wrap fade-in">
+                <table>
+                    <thead><tr><th>Impuesto</th><th>Tasa</th><th>Periodicidad</th></tr></thead>
+                    <tbody>
+                        <tr><td>IVA — Ventas en general</td><td>10%</td><td>Mensual</td></tr>
+                        <tr><td>IVA — Servicios</td><td>5%</td><td>Mensual</td></tr>
+                        <tr><td>IRACIS — Renta empresarial</td><td>10%</td><td>Anual (anticipos trimestrales)</td></tr>
+                        <tr><td>IRP — Dividendos a personas físicas</td><td>8% / 10%</td><td>Anual</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card fade-in">
+                <h3>📅 Calendario recurrente</h3>
+                <ul>
+                    <li><strong>Vencimiento IVA:</strong> Aproximadamente el día 15 de cada mes</li>
+                    <li><strong>Declaraciones mensuales:</strong> A través del sistema MARANGATU SET</li>
+                    <li><strong>Libros contables:</strong> Diario, Mayor e Inventario (obligatorios)</li>
+                    <li><strong>Balance anual:</strong> Cierre del ejercicio (generalmente 31 de diciembre)</li>
+                </ul>
+            </div>
+
+            <div class="card fade-in">
+                <h3>👨‍💼 Contabilidad</h3>
+                <ul>
+                    <li>La EAS debe llevar contabilidad completa si sus ingresos superan cierto umbral</li>
+                    <li>Contratá un <strong>contador público</strong> — honorarios desde Gs. 500.000/mes para una EAS chica</li>
+                    <li>Presentación de <strong>Estados Financieros</strong> anualmente a la SET</li>
+                </ul>
+                <div class="alert alert-warning" style="margin: 1rem 0 0;">
+                    <strong>⚠️ Importante:</strong> Aunque tu empresa no facture, debés presentar declaraciones <strong>en cero</strong> a la SET para evitar multas.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" style="background: var(--bg-soft);">
+        <div class="container">
+            <h2>❓ Preguntas Frecuentes</h2>
+            <p class="section-intro">Las dudas más comunes sobre la EAS en Paraguay.</p>
+
+            <div class="card fade-in">
+                <div class="faq-item">
+                    <button class="faq-question">¿Puedo abrir una EAS siendo extranjero? <span class="icon">+</span></button>
+                    <div class="faq-answer"><p>Sí. Los extranjeros pueden ser accionistas y administradores sin restricciones. Solo necesitás tu cédula de identidad paraguaya (si tenés residencia) o pasaporte. No hay límite de capital extranjero ni restricciones cambiarias.</p></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">¿Cuántos accionistas necesita una EAS? <span class="icon">+</span></button>
+                    <div class="faq-answer"><p>Mínimo <strong>1 (un accionista)</strong>. La EAS puede ser unipersonal. No hay límite máximo.</p></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">¿Necesito un abogado o escribano obligatoriamente? <span class="icon">+</span></button>
+                    <div class="faq-answer"><p>Si usás <strong>MARANGATU</strong>, podés hacer gran parte del trámite solo. Sin embargo, es <strong>altamente recomendable</strong> contar con un abogado o contador para redactar bien el estatuto y elegir el régimen tributario correcto.</p></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">¿Cuál es el capital mínimo para una EAS? <span class="icon">+</span></button>
+                    <div class="faq-answer"><p><strong>No hay capital mínimo legal.</strong> Podés constituirla con el capital que consideres adecuado. El capital debe ser razonable en relación con las actividades (por temas de responsabilidad y credibilidad con proveedores/bancos).</p></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">¿Cuánto tiempo dura todo el proceso? <span class="icon">+</span></button>
+                    <div class="faq-answer"><p>Si usás MARANGATU online: <strong>7–12 días hábiles</strong> en total. Presencial: 15–25 días hábiles.</p></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">¿Una EAS puede tener empleados? <span class="icon">+</span></button>
+                    <div class="faq-answer"><p>Sí. Una vez registrada, inscribite en el IPS como empleadora y registrá a tus empleados dentro de los 3 días de ingreso.</p></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">¿Necesito síndico para una EAS? <span class="icon">+</span></button>
+                    <div class="faq-answer"><p><strong>No.</strong> La EAS no requiere síndico, a diferencia de la Sociedad Anónima (SA). Esto simplifica mucho la administración diaria.</p></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">¿Puedo transformar mi empresa unipersonal (EIRL) en EAS? <span class="icon">+</span></button>
+                    <div class="faq-answer"><p>Sí. Existe un procedimiento de transformación societaria ante la DGRP. Se sigue un proceso similar al de constitución, pero partiendo de la empresa existente.</p></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">¿La EAS puede facturar? <span class="icon">+</span></button>
+                    <div class="faq-answer"><p>Sí. Con el RUC podés emitir facturas legalmente. Según el régimen, serán electrónicas (Kude) o físicas. La facturación electrónica es obligatoria para la mayoría de los regímenes.</p></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">¿Qué régimen tributario me conviene? <span class="icon">+</span></button>
+                    <div class="faq-answer"><p><strong>RESIMPLE:</strong> Si tu facturación anual es menor a ~Gs. 500 millones. Es más simple y con tasas reducidas.<br><strong>General (IRACIS + IVA):</strong> Si facturás más o necesitás crédito fiscal de IVA para tus compras. Consultá con un contador para elegir bien.</p></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">¿La EAS puede recibir inversión extranjera? <span class="icon">+</span></button>
+                    <div class="faq-answer"><p>Sí. La EAS es ideal para inversión extranjera directa. No hay restricciones cambiarias ni limitación de capital extranjero. Paraguay no grava la renta de fuente extranjera.</p></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">¿Puedo ser accionista de varias EAS? <span class="icon">+</span></button>
+                    <div class="faq-answer"><p>Sí. Una persona física o jurídica puede ser accionista de tantas EAS como desee, sin limitación.</p></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">¿Qué pasa si no opero después de crearla? <span class="icon">+</span></button>
+                    <div class="faq-answer"><p>Debés igual presentar declaraciones juradas <strong>en cero</strong> a la SET periódicamente. Si no vas a operar, podés darla de baja (disolución voluntaria) o dejarla inactiva, pero siempre cumpliendo las obligaciones fiscales mínimas para evitar multas.</p></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">¿Puedo abrir una EAS desde el exterior? <span class="icon">+</span></button>
+                    <div class="faq-answer"><p>Sí. Con documentos digitalizados y firma electrónica podés constituir una EAS <strong>100% online</strong> mediante MARANGATU desde cualquier país del mundo. No necesitás estar físicamente en Paraguay.</p></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">¿Puedo cambiar el domicilio o el objeto social después? <span class="icon">+</span></button>
+                    <div class="faq-answer"><p>Sí. Las modificaciones al estatuto social (cambio de domicilio, objeto social, capital, administración) se realizan mediante asamblea de accionistas y se inscriben en la DGRP. El trámite es más simple que en otros tipos societarios.</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Checklist -->
+    <section id="checklist">
+        <div class="container">
+            <h2>✅ Checklist Final</h2>
+            <p class="section-intro">Todo lo que necesitás tener listo antes de empezar.</p>
+
+            <div class="card fade-in">
+                <ul class="checklist">
+                    <li><span class="box"></span> Tengo definido el nombre de la empresa (1ª y 2ª opción)</li>
+                    <li><span class="box"></span> Elegí quiénes serán los accionistas</li>
+                    <li><span class="box"></span> Definí claramente las actividades económicas</li>
+                    <li><span class="box"></span> Tengo un domicilio fiscal en Paraguay</li>
+                    <li><span class="box"></span> Saqué o voy a sacar la firma digital</li>
+                    <li><span class="box"></span> Presupuesté los costos (mínimo ~Gs. 1.200.000)</li>
+                    <li><span class="box"></span> Consulté o contraté a un contador / abogado</li>
+                    <li><span class="box"></span> Elegí el régimen tributario (RESIMPLE o General)</li>
+                    <li><span class="box"></span> Tengo un correo electrónico y teléfono disponibles</li>
+                    <li><span class="box"></span> Verifiqué las tasas actualizadas en los sitios oficiales</li>
+                </ul>
+            </div>
+
+            <!-- Errores comunes -->
+            <h3 style="margin-top: 3rem;">⚠️ Errores Comunes a Evitar</h3>
+            <div class="card fade-in">
+                <ul class="errors">
+                    <li>❌ No verificar la disponibilidad del nombre antes de pagar la reserva</li>
+                    <li>❌ Definir mal el objeto social — muy restrictivo o demasiado vago</li>
+                    <li>❌ Olvidar la publicación después de la inscripción</li>
+                    <li>❌ No inscribirse en tiempo y forma en la SET (genera multas)</li>
+                    <li>❌ No contratar un contador desde el inicio</li>
+                    <li>❌ Elegir un régimen tributario incorrecto para tu tipo de negocio</li>
+                    <li>❌ No mantener la contabilidad al día</li>
+                    <li>❌ Dejar vencer la firma digital sin renovarla</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<!-- ====== FOOTER ====== -->
+<footer>
+    <div class="container">
+        <p><strong>Guía EAS Paraguay</strong> — Actualizada a mayo 2026</p>
+        <p>Los montos y plazos son referenciales. Verificá siempre en los sitios oficiales:</p>
+        <p>
+            <a href="https://www.dgrp.gov.py" target="_blank">DGRP</a> ·
+            <a href="https://www.set.gov.py" target="_blank">SET</a> ·
+            <a href="https://marangatu.mic.gov.py" target="_blank">MARANGATU (MIC)</a> ·
+            <a href="https://marangatu.set.gov.py" target="_blank">MARANGATU (SET)</a>
+        </p>
+        <p style="margin-top: 1rem; font-size: 0.85rem; opacity: 0.6;">
+            Esta guía es informativa y no constituye asesoría legal. Consultá con un profesional para tu caso específico.
+        </p>
+    </div>
+</footer>
+
+<!-- ====== SCRIPTS ====== -->
+<script>
+    // FAQ Accordion
+    document.querySelectorAll('.faq-question').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const item = btn.parentElement;
+            const isOpen = item.classList.contains('open');
+            document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
+            if (!isOpen) item.classList.add('open');
+        });
+    });
+
+    // Fade-in on scroll
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // Nav shadow on scroll
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+        nav.style.boxShadow = window.scrollY > 50 ? '0 2px 16px rgba(0,0,0,0.1)' : 'none';
+    });
+</script>
+
+</body>
+</html>
